@@ -35,7 +35,7 @@
     }
 
     .logo {
-      font-size: 26px;
+      font-size: 28px;
       font-weight: 700;
       margin-bottom: 8px;
       color: #f8fafc;
@@ -66,7 +66,6 @@
       color: #ffffff;
       font-size: 15px;
       outline: none;
-      transition: border-color 0.2s;
     }
 
     input[type="text"]:focus {
@@ -99,15 +98,11 @@
       font-size: 16px;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
+      transition: background 0.2s;
     }
 
     button:hover {
       background: #dc2626;
-    }
-
-    button:active {
-      transform: scale(0.98);
     }
 
     .preview-box {
@@ -128,16 +123,38 @@
     .video-id-text {
       font-size: 13px;
       color: #94a3b8;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
-    .widget-frame {
-      width: 100%;
-      height: 110px;
-      border: none;
+    .download-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dl-btn {
+      display: block;
+      text-decoration: none;
+      padding: 13px;
       border-radius: 10px;
-      overflow: hidden;
-      background: #0f172a;
+      font-weight: 600;
+      font-size: 15px;
+      text-align: center;
+      transition: opacity 0.2s;
+    }
+
+    .dl-btn:hover {
+      opacity: 0.9;
+    }
+
+    .btn-primary {
+      background: #10b981;
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: #3b82f6;
+      color: #ffffff;
     }
 
     .error-msg {
@@ -159,16 +176,15 @@
 
   <div class="container">
     <div class="logo">YT<span>2</span>MP3</div>
-    <p class="subtitle">YouTube link paste karein aur MP3 format mein convert karein</p>
+    <p class="subtitle">YouTube link paste karein aur MP3 format mein download karein</p>
 
     <div class="input-group">
       <input type="text" id="ytUrl" placeholder="Yahan YouTube video ka link paste karein..." />
       
       <div class="options-row">
         <select id="quality">
-          <option value="mp3">MP3 Audio</option>
-          <option value="m4a">M4A Audio</option>
-          <option value="wav">WAV Audio</option>
+          <option value="mp3">MP3 (High Quality)</option>
+          <option value="mp4">MP4 (Video)</option>
         </select>
         <button onclick="processLink()">Convert Karein</button>
       </div>
@@ -179,8 +195,15 @@
     <div id="previewBox" class="preview-box">
       <img id="thumbImg" class="thumbnail" src="" alt="Video Thumbnail" />
       <div id="videoInfo" class="video-id-text"></div>
-      <!-- External converter widget iframe -->
-      <iframe id="converterFrame" class="widget-frame" scrolling="no"></iframe>
+      
+      <div class="download-buttons">
+        <a id="dlServer1" class="dl-btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">
+          Download MP3 (Server 1 - Fast)
+        </a>
+        <a id="dlServer2" class="dl-btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer">
+          Download MP3 (Server 2 - Backup)
+        </a>
+      </div>
     </div>
   </div>
 
@@ -202,7 +225,8 @@
       const previewBox = document.getElementById('previewBox');
       const thumbImg = document.getElementById('thumbImg');
       const videoInfo = document.getElementById('videoInfo');
-      const converterFrame = document.getElementById('converterFrame');
+      const dlServer1 = document.getElementById('dlServer1');
+      const dlServer2 = document.getElementById('dlServer2');
 
       const videoId = extractVideoID(urlInput);
 
@@ -215,13 +239,18 @@
       errorMsg.style.display = 'none';
       previewBox.style.display = 'block';
 
-      // Video thumbnail show karein
+      // Thumbnail aur info dikhayein
       thumbImg.src = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
-      videoInfo.textContent = `Video ID: ${videoId} | Format: ${format.toUpperCase()}`;
+      videoInfo.textContent = `Video ID: ${videoId} | Selected Format: ${format.toUpperCase()}`;
 
-      // Public converter API widget load karein
+      // Direct download links set karein
       const fullUrl = `https://www.youtube.com/watch?v=${videoId}`;
-      converterFrame.src = `https://loader.to/api/button/?url=${encodeURIComponent(fullUrl)}&f=${format}`;
+      
+      dlServer1.textContent = `Download ${format.toUpperCase()} (Server 1 - Fast)`;
+      dlServer1.href = `https://www.y2mate.com/youtube/${videoId}`;
+
+      dlServer2.textContent = `Download ${format.toUpperCase()} (Server 2 - Backup)`;
+      dlServer2.href = `https://ssyoutube.com/watch?v=${videoId}`;
     }
   </script>
 
