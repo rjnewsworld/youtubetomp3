@@ -5,225 +5,70 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>YouTube to MP3 Converter</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    body {
-      background: linear-gradient(135deg, #0f172a, #1e293b);
-      color: #f8fafc;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .container {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 16px;
-      padding: 30px;
-      width: 100%;
-      max-width: 550px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-      text-align: center;
-    }
-
-    .logo {
-      font-size: 26px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: #f8fafc;
-    }
-
-    .logo span {
-      color: #ef4444;
-    }
-
-    .subtitle {
-      font-size: 14px;
-      color: #94a3b8;
-      margin-bottom: 24px;
-    }
-
-    .input-group {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    input[type="text"] {
-      width: 100%;
-      padding: 14px 16px;
-      border-radius: 10px;
-      border: 1px solid #475569;
-      background: #0f172a;
-      color: #ffffff;
-      font-size: 15px;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    input[type="text"]:focus {
-      border-color: #ef4444;
-    }
-
-    .options-row {
-      display: flex;
-      gap: 10px;
-    }
-
-    select {
-      flex: 1;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid #475569;
-      background: #0f172a;
-      color: #ffffff;
-      font-size: 14px;
-      outline: none;
-    }
-
-    button {
-      flex: 2;
-      padding: 14px;
-      border-radius: 10px;
-      border: none;
-      background: #ef4444;
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
-    }
-
-    button:hover {
-      background: #dc2626;
-    }
-
-    button:active {
-      transform: scale(0.98);
-    }
-
-    .preview-box {
-      display: none;
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid #334155;
-    }
-
-    .thumbnail {
-      width: 100%;
-      max-width: 320px;
-      border-radius: 10px;
-      margin-bottom: 14px;
-      border: 1px solid #475569;
-    }
-
-    .video-id-text {
-      font-size: 13px;
-      color: #94a3b8;
-      margin-bottom: 14px;
-    }
-
-    .widget-frame {
-      width: 100%;
-      height: 110px;
-      border: none;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #0f172a;
-    }
-
-    .error-msg {
-      color: #f87171;
-      font-size: 14px;
-      margin-top: 12px;
-      display: none;
-    }
-
-    footer {
-      margin-top: 20px;
-      font-size: 12px;
-      color: #64748b;
-      text-align: center;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: linear-gradient(135deg, #0f172a, #1e293b); color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+    .container { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 30px; width: 100%; max-width: 500px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+    .logo { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+    .logo span { color: #ef4444; }
+    .subtitle { font-size: 14px; color: #94a3b8; margin-bottom: 22px; }
+    input { width: 100%; padding: 14px 16px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 15px; margin-bottom: 12px; outline: none; }
+    input:focus { border-color: #10b981; }
+    button { width: 100%; padding: 14px; border-radius: 10px; border: none; background: #10b981; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    button:hover { background: #059669; }
+    #preview { display: none; margin-top: 20px; padding-top: 18px; border-top: 1px solid #334155; }
+    #thumb { width: 100%; max-width: 300px; border-radius: 10px; margin-bottom: 12px; border: 1px solid #475569; }
+    #status { margin-top: 14px; font-size: 14px; color: #fbbf24; line-height: 1.5; }
+    footer { margin-top: 20px; font-size: 12px; color: #64748b; }
   </style>
 </head>
 <body>
-
   <div class="container">
     <div class="logo">YT<span>2</span>MP3</div>
-    <p class="subtitle">YouTube link paste karein aur MP3 format mein convert karein</p>
-
-    <div class="input-group">
-      <input type="text" id="ytUrl" placeholder="Yahan YouTube video ka link paste karein..." />
-      
-      <div class="options-row">
-        <select id="quality">
-          <option value="mp3">MP3 Audio</option>
-          <option value="m4a">M4A Audio</option>
-          <option value="wav">WAV Audio</option>
-        </select>
-        <button onclick="processLink()">Convert Karein</button>
-      </div>
+    <p class="subtitle">Direct YouTube to MP3 Downloader</p>
+    <input type="text" id="ytUrl" placeholder="Yahan YouTube video ka link paste karein..." />
+    <button onclick="downloadMP3()">Direct MP3 Download Karein</button>
+    
+    <div id="preview">
+      <img id="thumb" src="" alt="Video Thumbnail" />
     </div>
-
-    <div id="errorMsg" class="error-msg">Kripya ek sahi YouTube video link daalein.</div>
-
-    <div id="previewBox" class="preview-box">
-      <img id="thumbImg" class="thumbnail" src="" alt="Video Thumbnail" />
-      <div id="videoInfo" class="video-id-text"></div>
-      <!-- External converter widget iframe -->
-      <iframe id="converterFrame" class="widget-frame" scrolling="no"></iframe>
-    </div>
+    <div id="status"></div>
   </div>
 
-  <footer>
-    Sirf personal aur copyright-free videos ke liye upyog karein.
-  </footer>
+  <footer>Sirf personal aur copyright-free videos ke liye upyog karein.</footer>
 
   <script>
+    const BACKEND_URL = "https://yt-mp3-backend-2kne.onrender.com";
+
     function extractVideoID(url) {
-      const regex = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
-      const match = url.match(regex);
+      const match = url.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
       return match ? match[1] : null;
     }
 
-    function processLink() {
-      const urlInput = document.getElementById('ytUrl').value.trim();
-      const format = document.getElementById('quality').value;
-      const errorMsg = document.getElementById('errorMsg');
-      const previewBox = document.getElementById('previewBox');
-      const thumbImg = document.getElementById('thumbImg');
-      const videoInfo = document.getElementById('videoInfo');
-      const converterFrame = document.getElementById('converterFrame');
+    function downloadMP3() {
+      const url = document.getElementById('ytUrl').value.trim();
+      const status = document.getElementById('status');
+      const preview = document.getElementById('preview');
+      const thumb = document.getElementById('thumb');
 
-      const videoId = extractVideoID(urlInput);
+      const videoId = extractVideoID(url);
 
       if (!videoId) {
-        errorMsg.style.display = 'block';
-        previewBox.style.display = 'none';
+        status.style.color = "#f87171";
+        status.textContent = "Kripya ek sahi YouTube video link daalein.";
+        preview.style.display = "none";
         return;
       }
 
-      errorMsg.style.display = 'none';
-      previewBox.style.display = 'block';
+      // Thumbnail dikhayein
+      thumb.src = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+      preview.style.display = "block";
 
-      // Video thumbnail show karein
-      thumbImg.src = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
-      videoInfo.textContent = `Video ID: ${videoId} | Format: ${format.toUpperCase()}`;
+      status.style.color = "#fbbf24";
+      status.textContent = "MP3 file ban rahi hai... Pehli baar server start hone mein 30-40 second lag sakte hain, kripya intezar karein.";
 
-      // Public converter API widget load karein
-      const fullUrl = `https://www.youtube.com/watch?v=${videoId}`;
-      converterFrame.src = `https://loader.to/api/button/?url=${encodeURIComponent(fullUrl)}&f=${format}`;
+      const cleanUrl = `https://www.youtube.com/watch?v=${videoId}`;
+      window.location.href = `${BACKEND_URL}/download?url=${encodeURIComponent(cleanUrl)}`;
     }
   </script>
-
 </body>
 </html>
